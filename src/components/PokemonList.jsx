@@ -54,7 +54,7 @@ export default function PokemonList({
 
   return (
     <div>
-      <h3 style={{ color: "#333", marginBottom: "12px" }}>
+      <h3 style={{ color: "#00f2fe", marginBottom: "16px", fontSize: '1.1rem' }}>
         Selecciona un Pokémon:
       </h3>
       <div

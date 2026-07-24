@@ -10,6 +10,7 @@ export default function App() {
   const [pokemonSeleccionado, setPokemonSeleccionado] = useState(null);
   const [busquedaInput, setBusquedaInput] = useState("");
 
+  // Manejador para la búsqueda manual por nombre
   const manejarBusqueda = (e) => {
     e.preventDefault();
     if (busquedaInput.trim() !== "") {
@@ -41,7 +42,7 @@ export default function App() {
             ⚡ Explorador Pokémon
           </h1>
           <p style={{ color: "#b3c5d7", margin: 0 }}>
-            Taller Práctico - Consumo de PokeAPI con Axios
+            Actividad - PokeAPI con Axios
           </p>
         </header>
 

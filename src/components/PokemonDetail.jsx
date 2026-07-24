@@ -27,7 +27,7 @@ export default function PokemonDetail({ pokemonName }) {
         setDetalle(respuesta.data);
       } catch (err) {
         console.error("Error al obtener el detalle:", err);
-        setError("No fue posible obtener la información.");
+        setError("Pokémon no encontrado");
       } finally {
         setCargando(false);
       }
@@ -41,12 +41,14 @@ export default function PokemonDetail({ pokemonName }) {
     return (
       <div
         style={{
-          padding: "25px",
+          padding: "30px",
           textAlign: "center",
-          border: "2px dashed rgba(255,255,255,0.2)",
+          border: "2px dashed rgba(0, 242, 254, 0.4)",
           borderRadius: "16px",
-          color: "#aaa",
-          backgroundColor: "rgba(0, 0, 0, 0.2)",
+          color: "#e0e0e0",
+          backgroundColor: "rgba(0, 0, 0, 0.3)",
+          fontSize: "1rem",
+          fontWeight: "500",
         }}
       >
         👆 Selecciona un Pokémon de la lista inferior para ver su detalle aquí.
@@ -65,7 +67,7 @@ export default function PokemonDetail({ pokemonName }) {
           fontWeight: "bold",
         }}
       >
-        🔄 Cargando detalle...
+        🔄 Buscando Pokémon...
       </div>
     );
   }
