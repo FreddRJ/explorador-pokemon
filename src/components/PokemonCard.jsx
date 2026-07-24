@@ -1,41 +1,59 @@
 import React from "react";
 
 /**
- * Componente: Tarjeta Básica de Pokémon
- * Muestra el nombre de cada Pokémon y permite seleccionarlo mediante onClick.
+ * Componente: Tarjeta con Foto y Nombre
  */
 export default function PokemonCard({
   pokemon,
   alSeleccionar,
   estaSeleccionado,
 }) {
+  // Extrae la ID del Pokémon desde su URL (https://pokeapi.co/api/v2/pokemon/1/)
+  const pokemonId = pokemon.url.split("/").filter(Boolean).pop();
+  const pokemonImagen = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${pokemonId}.png`;
+
   return (
     <div
       onClick={() => alSeleccionar(pokemon.name)}
       style={{
-        padding: "12px 16px",
-        borderRadius: "8px",
-        border: estaSeleccionado ? "2px solid #ffcb05" : "1px solid #e0e0e0",
-        backgroundColor: estaSeleccionado ? "#fffde7" : "#ffffff",
+        padding: "12px",
+        borderRadius: "12px",
+        border: estaSeleccionado
+          ? "2px solid #00f2fe"
+          : "1px solid rgba(255, 255, 255, 0.1)",
+        backgroundColor: estaSeleccionado
+          ? "rgba(0, 242, 254, 0.15)"
+          : "rgba(255, 255, 255, 0.05)",
+        backdropFilter: "blur(10px)",
         cursor: "pointer",
         textAlign: "center",
-        textTransform: "capitalize",
-        fontWeight: "bold",
-        color: "#2a75bb",
-        boxShadow: "0 2px 4px rgba(0,0,0,0.05)",
-        transition: "all 0.2s ease",
-        userSelect: "none",
-      }}
-      onMouseEnter={(e) => {
-        if (!estaSeleccionado)
-          e.currentTarget.style.backgroundColor = "#f5f5f5";
-      }}
-      onMouseLeave={(e) => {
-        if (!estaSeleccionado)
-          e.currentTarget.style.backgroundColor = "#ffffff";
+        transition: "all 0.25s ease",
+        boxShadow: estaSeleccionado
+          ? "0 0 15px rgba(0, 242, 254, 0.3)"
+          : "0 4px 6px rgba(0,0,0,0.2)",
       }}
     >
-      {pokemon.name}
+      <img
+        src={pokemonImagen}
+        alt={pokemon.name}
+        style={{
+          width: "70px",
+          height: "70px",
+          objectFit: "contain",
+          marginBottom: "8px",
+        }}
+      />
+      <p
+        style={{
+          margin: 0,
+          textTransform: "capitalize",
+          fontWeight: "bold",
+          color: estaSeleccionado ? "#00f2fe" : "#e0e0e0",
+          fontSize: "0.9rem",
+        }}
+      >
+        {pokemon.name}
+      </p>
     </div>
   );
 }

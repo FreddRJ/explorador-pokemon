@@ -21,10 +21,8 @@ export default function PokemonDetail({ pokemonName }) {
       try {
         setCargando(true);
         setError(null);
-
         // Petición GET al endpoint /pokemon/{nombre} usando Axios
         const respuesta = await pokemonApi.get(`/pokemon/${pokemonName}`);
-
         // Guarda los datos completos del Pokémon en el estado
         setDetalle(respuesta.data);
       } catch (err) {
@@ -36,22 +34,22 @@ export default function PokemonDetail({ pokemonName }) {
     };
 
     obtenerDetalle();
-  }, [pokemonName]); // Re-ejecuta el efecto automáticamente cada vez que cambia 'pokemonName'
+  }, [pokemonName]);
 
   // Si no hay un Pokémon seleccionado en el estado de App
   if (!pokemonName) {
     return (
       <div
         style={{
-          padding: "30px",
+          padding: "25px",
           textAlign: "center",
-          border: "2px dashed #ccc",
-          borderRadius: "12px",
-          color: "#777",
-          backgroundColor: "#fafafa",
+          border: "2px dashed rgba(255,255,255,0.2)",
+          borderRadius: "16px",
+          color: "#aaa",
+          backgroundColor: "rgba(0, 0, 0, 0.2)",
         }}
       >
-        👈 Selecciona un Pokémon de la lista para ver su detalle aquí.
+        👆 Selecciona un Pokémon de la lista inferior para ver su detalle aquí.
       </div>
     );
   }
@@ -63,7 +61,7 @@ export default function PokemonDetail({ pokemonName }) {
         style={{
           padding: "20px",
           textAlign: "center",
-          color: "#2a75bb",
+          color: "#00f2fe",
           fontWeight: "bold",
         }}
       >
@@ -79,7 +77,7 @@ export default function PokemonDetail({ pokemonName }) {
         style={{
           padding: "20px",
           textAlign: "center",
-          color: "#d32f2f",
+          color: "#ff5252",
           fontWeight: "bold",
         }}
       >
@@ -94,30 +92,31 @@ export default function PokemonDetail({ pokemonName }) {
   const { id, name, sprites, types, height, weight, abilities } = detalle;
   const imagen =
     sprites.other?.["official-artwork"]?.front_default || sprites.front_default;
-  const unaHabilidad = abilities[0]?.ability?.name || "Ninguna";
 
   return (
     <div
       style={{
-        border: "1px solid #e0e0e0",
-        borderRadius: "16px",
+        border: "1px solid rgba(255, 255, 255, 0.15)",
+        borderRadius: "20px",
         padding: "24px",
-        backgroundColor: "#ffffff",
-        boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
-        maxWidth: "400px",
+        backgroundColor: "rgba(18, 28, 38, 0.85)",
+        backdropFilter: "blur(12px)",
+        boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
+        maxWidth: "450px",
         margin: "0 auto",
         textAlign: "center",
       }}
     >
-      {/* 1. Número de Pokédex y Nombre */}
-      <span style={{ fontSize: "0.9rem", color: "#888", fontWeight: "bold" }}>
+      <span
+        style={{ fontSize: "0.85rem", color: "#4facfe", fontWeight: "bold" }}
+      >
         #{String(id).padStart(3, "0")}
       </span>
       <h2
         style={{
           textTransform: "capitalize",
-          color: "#2a75bb",
-          margin: "4px 0 16px 0",
+          color: "#fff",
+          margin: "4px 0 12px 0",
         }}
       >
         {name}
@@ -128,10 +127,10 @@ export default function PokemonDetail({ pokemonName }) {
         src={imagen}
         alt={name}
         style={{
-          width: "180px",
-          height: "180px",
+          width: "160px",
+          height: "160px",
           objectFit: "contain",
-          margin: "0 auto 16px auto",
+          margin: "0 auto 12px auto",
         }}
       />
 
@@ -141,19 +140,19 @@ export default function PokemonDetail({ pokemonName }) {
           display: "flex",
           justifyContent: "center",
           gap: "8px",
-          marginBottom: "20px",
+          marginBottom: "16px",
         }}
       >
         {types.map((t) => (
           <span
             key={t.type.name}
             style={{
-              padding: "4px 12px",
+              padding: "4px 14px",
               borderRadius: "20px",
-              backgroundColor: "#ffcb05",
-              color: "#2a75bb",
+              backgroundColor: "#00f2fe",
+              color: "#0f2027",
               fontWeight: "bold",
-              fontSize: "0.85rem",
+              fontSize: "0.8rem",
               textTransform: "capitalize",
             }}
           >
@@ -162,40 +161,30 @@ export default function PokemonDetail({ pokemonName }) {
         ))}
       </div>
 
-      <hr
-        style={{
-          border: "0",
-          height: "1px",
-          background: "#eee",
-          margin: "16px 0",
-        }}
-      />
-
-      {/* 4. Altura, Peso y Una Habilidad */}
       <div
         style={{
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
-          gap: "12px",
+          gap: "10px",
           textAlign: "left",
-          fontSize: "0.95rem",
+          color: "#ccc",
+          fontSize: "0.9rem",
         }}
       >
-        <p style={{ margin: 0, color: "#555" }}>
+        <p style={{ margin: 0 }}>
           <strong>Altura:</strong> {height / 10} m
         </p>
-        <p style={{ margin: 0, color: "#555" }}>
+        <p style={{ margin: 0 }}>
           <strong>Peso:</strong> {weight / 10} kg
         </p>
         <p
           style={{
             margin: 0,
-            color: "#555",
             gridColumn: "span 2",
             textTransform: "capitalize",
           }}
         >
-          <strong>Habilidad principal:</strong> {unaHabilidad}
+          <strong>Habilidad:</strong> {abilities[0]?.ability?.name}
         </p>
       </div>
     </div>
