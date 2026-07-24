@@ -4,10 +4,20 @@ import PokemonDetail from "./components/PokemonDetail";
 
 /**
  * COMPONENTE PRINCIPAL: App
- * Responsabilidad: Administrar el estado del Pokémon seleccionado y conectar la lista con el detalle.
+ * Responsabilidad: Administrar el estado del Pokémon seleccionado, integrar buscador y coordinar componentes.
  */
 export default function App() {
   const [pokemonSeleccionado, setPokemonSeleccionado] = useState(null);
+  const [busquedaInput, setBusquedaInput] = useState("");
+
+  // Manejador para la búsqueda manual por nombre
+  const manejarBusqueda = (e) => {
+    e.preventDefault();
+    if (busquedaInput.trim() !== "") {
+      setPokemonSeleccionado(busquedaInput.trim().toLowerCase());
+      setBusquedaInput(""); // Limpiamos el input
+    }
+  };
 
   return (
     <div
@@ -18,7 +28,7 @@ export default function App() {
         fontFamily: "sans-serif",
       }}
     >
-      <header style={{ textAlign: "center", marginBottom: "30px" }}>
+      <header style={{ textAlign: "center", marginBottom: "25px" }}>
         <h1 style={{ color: "#2a75bb", margin: "0 0 8px 0" }}>
           ⚡ Explorador Pokémon
         </h1>
@@ -27,7 +37,48 @@ export default function App() {
         </p>
       </header>
 
-      {/* Layout en 2 columnas para escritorio y adaptativo para móvil */}
+      {/* 🔍 BUSCADOR OPCIONAL (Punto 16 de la consigna) */}
+      <form
+        onSubmit={manejarBusqueda}
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          gap: "10px",
+          marginBottom: "30px",
+        }}
+      >
+        <input
+          type="text"
+          placeholder="Escribe el nombre de un Pokémon (ej: pikachu)..."
+          value={busquedaInput}
+          onChange={(e) => setBusquedaInput(e.target.value)}
+          style={{
+            padding: "10px 14px",
+            borderRadius: "8px",
+            border: "1px solid #ccc",
+            width: "100%",
+            maxWidth: "350px",
+            fontSize: "0.95rem",
+            outline: "none",
+          }}
+        />
+        <button
+          type="submit"
+          style={{
+            padding: "10px 18px",
+            borderRadius: "8px",
+            border: "none",
+            backgroundColor: "#2a75bb",
+            color: "#fff",
+            fontWeight: "bold",
+            cursor: "pointer",
+          }}
+        >
+          Buscar
+        </button>
+      </form>
+
+      {/* Layout en 2 columnas */}
       <div
         style={{
           display: "grid",

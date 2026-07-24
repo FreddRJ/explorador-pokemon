@@ -1,16 +1,51 @@
-# React + Vite
+# Explorador Pokémon - React + Axios
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Descripción
+Esta aplicación web en React permite consultar y explorar información sobre Pokémon consumiendo la API pública [PokeAPI](https://pokeapi.co/). Muestra una lista inicial de 10 Pokémon y permite seleccionar cualquiera de ellos para visualizar su información detallada (Nombre, Imagen, Número de Pokédex, Tipos, Altura, Peso y Habilidad principal) en tiempo real y sin recargar la página.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tecnologías Utilizadas
+*   **React 18** (Componentes Funcionales y Hooks).
+*   **Axios** (Librería de peticiones HTTP con cliente centralizado).
+*   **Vite** (Entorno de desarrollo local).
+*   **JavaScript (ES6+)**.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Estructura del Proyecto
+```text
+src/
+├── components/
+│   ├── PokemonList.jsx   # Consulta la lista de 10 Pokémon
+│   ├── PokemonCard.jsx   # Tarjeta individual con evento onClick
+│   └── PokemonDetail.jsx # Muestra los detalles del Pokémon seleccionado
+├── services/
+│   └── pokemonApi.js     # Instancia centralizada de Axios (baseURL)
+├── App.jsx               # Componente padre que administra el estado
+└── main.jsx
+```
+---
 
-## Expanding the Oxlint configuration
+## Instrucciones de Ejecución Local
+1. Clonar o descomprimir el proyecto.
+2. Abrir una terminal en la raíz del proyecto e instalar las dependencias:
+```bash
+npm install
+```
+3. Iniciar el servidor de desarrollo local:
+```bash
+npm run dev
+```
+4. Abrir la dirección en la terminal (http://localhost:5173).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+---
+
+## Uso de Hooks y Axios
+* `useState`: Utilizado en `App.jsx` para almacenar el nombre del Pokémon seleccionado, y en los componentes hijos para manejar la lista, los detalles y los estados de carga y error.
+* `useEffect`:
+    * En `PokemonList.jsx`: Ejecuta una consulta inicial con arreglo vacío `[]` para traer los 10 primeros registros.
+    * En `PokemonDetail.jsx`: Escucha cambios en la prop `pokemonName` (`[pokemonName]`) para disparar una petición a `/pokemon/{nombre}` cada vez que cambia la selección.
+
+---
+
