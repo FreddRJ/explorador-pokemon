@@ -1,122 +1,58 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import React, { useState } from "react";
+import PokemonList from "./components/PokemonList";
 
-function App() {
-  const [count, setCount] = useState(0)
+/**
+ * COMPONENTE PRINCIPAL: App
+ * Administra el estado del Pokémon seleccionado y coordina componentes.
+ */
+export default function App() {
+  // Estado para el Pokémon seleccionado (almacena su nombre)
+  const [pokemonSeleccionado, setPokemonSeleccionado] = useState(null);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+    <div
+      style={{
+        maxWidth: "900px",
+        margin: "0 auto",
+        padding: "20px",
+        fontFamily: "sans-serif",
+      }}
+    >
+      <header style={{ textAlign: "center", marginBottom: "30px" }}>
+        <h1 style={{ color: "#2a75bb", margin: "0 0 8px 0" }}>
+          ⚡ Explorador Pokémon
+        </h1>
+        <p style={{ color: "#666", margin: 0 }}>
+          Actividad - PokeAPI con Axios y React
+        </p>
+      </header>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: "30px" }}>
+        {/* Componente que consulta y renderiza la lista */}
+        <PokemonList
+          alSeleccionarPokemon={setPokemonSeleccionado}
+          pokemonSeleccionadoNombre={pokemonSeleccionado}
+        />
+
+        {/* Notificación temporal de selección para comprobación */}
+        {pokemonSeleccionado ? (
+          <p
+            style={{
+              background: "#e3f2fd",
+              padding: "10px 15px",
+              borderRadius: "6px",
+              color: "#0d47a1",
+            }}
+          >
+            📌 Pokémon seleccionado en el estado de App:{" "}
+            <strong>{pokemonSeleccionado}</strong>
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        ) : (
+          <p style={{ color: "#888", italic: "true" }}>
+            Haz clic en un Pokémon para ver la magia de los props...
+          </p>
+        )}
+      </div>
+    </div>
+  );
 }
-
-export default App
