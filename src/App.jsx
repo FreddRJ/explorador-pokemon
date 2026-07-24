@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import PokemonList from "./components/PokemonList";
+import PokemonDetail from "./components/PokemonDetail";
 
 /**
  * COMPONENTE PRINCIPAL: App
- * Administra el estado del Pokémon seleccionado y coordina componentes.
+ * Responsabilidad: Administrar el estado del Pokémon seleccionado y conectar la lista con el detalle.
  */
 export default function App() {
-  // Estado para el Pokémon seleccionado (almacena su nombre)
   const [pokemonSeleccionado, setPokemonSeleccionado] = useState(null);
 
   return (
@@ -23,35 +23,27 @@ export default function App() {
           ⚡ Explorador Pokémon
         </h1>
         <p style={{ color: "#666", margin: 0 }}>
-          Actividad - PokeAPI con Axios y React
+          Taller Práctico - Consumo de PokeAPI con Axios y React
         </p>
       </header>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "30px" }}>
-        {/* Componente que consulta y renderiza la lista */}
+      {/* Layout en 2 columnas para escritorio y adaptativo para móvil */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+          gap: "30px",
+          alignItems: "start",
+        }}
+      >
+        {/* Columna Izquierda: Lista de 10 Pokémon */}
         <PokemonList
           alSeleccionarPokemon={setPokemonSeleccionado}
           pokemonSeleccionadoNombre={pokemonSeleccionado}
         />
 
-        {/* Notificación temporal de selección para comprobación */}
-        {pokemonSeleccionado ? (
-          <p
-            style={{
-              background: "#e3f2fd",
-              padding: "10px 15px",
-              borderRadius: "6px",
-              color: "#0d47a1",
-            }}
-          >
-            📌 Pokémon seleccionado en el estado de App:{" "}
-            <strong>{pokemonSeleccionado}</strong>
-          </p>
-        ) : (
-          <p style={{ color: "#888", italic: "true" }}>
-            Haz clic en un Pokémon para ver la magia de los props...
-          </p>
-        )}
+        {/* Columna Derecha: Detalle del Pokémon Seleccionado */}
+        <PokemonDetail pokemonName={pokemonSeleccionado} />
       </div>
     </div>
   );
